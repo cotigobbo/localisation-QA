@@ -1,0 +1,5 @@
+{
+  "welcome": "Welcome, {name}!",
+  "checkout": "Checkout",
+  "order_success": "Your order is confirmed."
+}
