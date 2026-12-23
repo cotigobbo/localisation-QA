@@ -54,3 +54,15 @@ def test_repeated_placeholder_mismatch():
 
     assert len(issues) == 1
     assert issues[0]["issue"] == "Placeholder mismatch"
+
+def test_unexpected_translation_key():
+    source = {"welcome": "Welcome"}
+
+    target = {
+                "welcome": "Bienvenido",
+                "goodbye": "Adiós"
+}
+    issues = find_issues(source, target)
+
+    assert len(issues) == 1
+    assert issues[0]["issue"] == "Unexpected translation key"
