@@ -43,7 +43,18 @@ def find_issues(source, target):
                     "actual": str(dict(target_placeholders))
                 })
 
+
+
+    for key in target:
+        if key not in source:
+            issues.append({
+                "key": key,
+                "issue": "Unexpected translation key",
+                "expected": "",
+                "actual": ""
+        })
     return issues
+
 
 
 def main():
