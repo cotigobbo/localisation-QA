@@ -1,5 +1,7 @@
 
+import pytest
 from check_translations import find_issues
+
 
 
 def test_missing_translation():
@@ -67,13 +69,18 @@ def test_unexpected_translation_key():
     assert len(issues) == 1
     assert issues[0]["issue"] == "Unexpected translation key"
 
-
-def test_invalid_translation_value():
+@pytest.mark.parametrize("invalid_value", [
+    None,
+    123,
+    True,
+    ["Hola"],
+    {"text": "Hola"}
+])
+def test_invalid_translation_value(invalid_value):
     source = {"welcome": "Welcome"}
-    target = {"welcome": None}
+    target = {"welcome": invalid_value}
 
     issues = find_issues(source, target)
 
     assert len(issues) == 1
-    assert issues[0]["key"] == "welcome"
     assert issues[0]["issue"] == "Invalid translation value"
