@@ -20,18 +20,38 @@ assurance report.
 - CSV
 - pytest
 
-## How to use
 
-1. Install Python.
-2. Place the source translations in `en.json`.
-3. Place the target translations in `es.json`.
-4. Run:
+## Quickstart
 
-   ```powershell
-   py check_translations.py
-   ```
+### Prerequisites
 
-5. Open `qa_report.csv` to review the results.
+- Python 3 installed on your computer.
+
+### Get the project
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/cotigobbo/localisation-QA.git
+```
+
+Move into the project directory:
+
+```powershell
+cd localisation-QA
+```
+
+### Run the checker
+
+```powershell
+py check_translations.py
+```
+
+### Check the results
+
+After running the checker, the terminal displays the number of localisation issues found and the location of the generated report.
+
+Open `qa_report.csv`, saved in the same folder as `check_translations.py`, to review the detected issues.
 
 ## Running tests
 
