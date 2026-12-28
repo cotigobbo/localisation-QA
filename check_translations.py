@@ -18,6 +18,14 @@ def find_issues(source, target):
                 "actual": ""
             })
 
+        elif not isinstance(target[key], str):
+                    issues.append({
+                        "key": key,
+                        "issue": "Invalid translation value",
+                        "expected": source[key],
+                        "actual": str(target[key])
+            })
+
         elif not target[key].strip():
             issues.append({
                 "key": key,
@@ -53,6 +61,8 @@ def find_issues(source, target):
                 "expected": "",
                 "actual": ""
         })
+        
+        
     return issues
 
 
