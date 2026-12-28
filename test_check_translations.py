@@ -66,3 +66,14 @@ def test_unexpected_translation_key():
 
     assert len(issues) == 1
     assert issues[0]["issue"] == "Unexpected translation key"
+
+
+def test_invalid_translation_value():
+    source = {"welcome": "Welcome"}
+    target = {"welcome": None}
+
+    issues = find_issues(source, target)
+
+    assert len(issues) == 1
+    assert issues[0]["key"] == "welcome"
+    assert issues[0]["issue"] == "Invalid translation value"
